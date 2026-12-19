@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Exam Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .exam-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .exam-header h2 {
+            margin: 0;
+        }
+        .exam-header span {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .job-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        .job-card h4 {
+            margin: 0;
+        }
+        .back-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Exam Results</h1>
+
+    {% if exam_with_jobs %}
+        {% for exam_data in exam_with_jobs %}
+            <div class="exam-card">
+                <div class="exam-header">
+                    <h2>{{ exam_data.exam.examname }}</h2>
+                    <span>Score: {{ exam_data.result.score }}%</span>
+                </div>
+                <p><strong>Result:</strong> {{ exam_data.result.score >= 95 | yesno:"Pass,Fail" }}</p>
+                <p><strong>Category:</strong> {{ exam_data.exam.category }}</p>
+
+                <h3>Job Recommendations:</h3>
+                {% if exam_data.job_recommendations %}
+                    <ul>
+                        {% for job in exam_data.job_recommendations %}
+                            <li class="job-card">
+                                <h4>{{ job.jobtitle }}</h4>
+                                <p>Company: {{ job.company }}</p>
+                                <p>Location: {{ job.location }}</p>
+                                <p>Salary: ₹{{ job.salary }}</p>
+                                <a href="{% url 'apply_for_job' job.id %}" class="apply-btn">Apply for Job</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No job recommendations available.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not taken any exams yet.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-btn">Back to Home</a>
+</body>
+</html>

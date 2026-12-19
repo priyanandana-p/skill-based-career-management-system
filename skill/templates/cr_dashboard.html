@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Recommender Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <style>
+        body {
+            display: flex;
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #4776e6, #8e54e9);
+            padding-top: 20px;
+            height: 100%;
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar .navbar-brand {
+            color: #ffffff;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            display: block;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .sidebar .nav-item {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.85);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-radius: 0 30px 30px 0;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .sidebar .nav-link:hover {
+            background-color: rgba(255,255,255,0.15);
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .btn-danger {
+            margin: 30px 20px;
+            width: calc(100% - 40px);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 30px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .sidebar .btn-danger i {
+            margin-right: 8px;
+        }
+        
+        .sidebar .btn-danger:hover {
+            background-color: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid #8e54e9;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            position: relative;
+            font-weight: 600;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #4776e6, #8e54e9);
+            border-radius: 2px;
+        }
+        
+        .btn-sm {
+            font-size: 14px;
+            border-radius: 30px;
+            padding: 6px 15px;
+        }
+        
+        table {
+            margin-top: 25px;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            width: 100%;
+        }
+        
+        thead {
+            background-color: #4776e6;
+            color: #ffffff;
+            border-radius: 10px;
+        }
+        
+        thead th {
+            padding: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border: none !important;
+        }
+        
+        thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+        
+        thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        tbody tr {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        tbody tr:nth-child(odd) {
+            background-color: #f8f9ff;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+        
+        tbody tr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: #f0f4ff;
+        }
+        
+        tbody td {
+            padding: 15px;
+            border: none !important;
+        }
+        
+        tbody td:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+        
+        tbody td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        th, td {
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <a class="navbar-brand" href="#"></a>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="/usersprofile/"><i class="fas fa-chart-line"></i> User Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/track_userprogress/"><i class="fas fa-chart-line"></i> Track skill progress</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/exam_form/"><i class="fas fa-clipboard-check"></i> Conduct exam</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/create_notification/"><i class="fas fa-bell"></i> Notification</a>
+            </li>
+        </ul>
+        <a href="/index/" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container mt-3">
+            <h2 class="text-center">Welcome to Dashboard</h2>
+            <table class="table">
+                <tbody>
+                    <!-- Your table content would go here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

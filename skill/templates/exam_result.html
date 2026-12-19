@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Result</title>
+    <style>
+        .job-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .job-card h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .job-card p {
+            margin: 5px 0;
+        }
+
+        .job-card button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .job-card button:hover {
+            background-color: #45a049;
+        }
+
+        .job-card a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .job-card a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ exam.examname }} - Result</h1>
+    <p>Your Score: {{ score }}%</p>
+    <p>Result: {{ result }}</p>
+
+    {% if result == "Pass" %}
+        <h2>Job Recommendations</h2>
+        {% if job_recommendations %}
+            <ul>
+                {% for job in job_recommendations %}
+                    <div class="job-card">
+                        <h3>{{ job.jobtitle }}</h3>
+                        <p>Company: {{ job.company }}</p>
+                        <p>Location: {{ job.location }}</p>
+                        <p>Salary: ₹{{ job.salary }}</p>
+
+                        {% if is_logged_in %}
+                            {% if has_paid_subscription %}
+                                <button onclick="applyForJob({{ job.id }})">Apply for Job</button>
+                            {% else %}
+                                <button onclick="alert('Please subscribe to apply for the job.')">Apply for Job (₹500)</button>
+                            {% endif %}
+                        {% else %}
+                            <a href="{% url 'login' %}">Login to Apply</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No job recommendations available based on your skills.</p>
+        {% endif %}
+    {% endif %}
+
+    <a href="{% url 'exam_list' exam.category %}" class="back-btn">← Back to Exams</a>
+
+    <script>
+        function applyForJob(jobId) {
+            // Call your backend view to apply for the job
+            window.location.href = "{% url 'apply_for_job' job_id=0 %}".replace('0', jobId);
+        }
+    </script>
+</body>
+</html>

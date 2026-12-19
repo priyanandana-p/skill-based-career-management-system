@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .exam-card, .skill-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .exam-header, .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .exam-header h2, .skill-header h2 {
+            margin: 0;
+        }
+        .exam-header span, .skill-header span {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .job-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        .job-card h4 {
+            margin: 0;
+        }
+        .back-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+
+    <!-- Display User Exam Results -->
+    <h2>Your Exam Results</h2>
+    {% if exam_with_jobs %}
+        {% for exam_data in exam_with_jobs %}
+            <div class="exam-card">
+                <div class="exam-header">
+                    <h2>{{ exam_data.exam.examname }}</h2>
+                    <span>Score: {{ exam_data.result.score }}%</span>
+                </div>
+                <p><strong>Result:</strong> 
+                    {% if exam_data.result.score >= 95 %}
+                        Pass
+                    {% else %}
+                        Fail
+                    {% endif %}
+                </p>
+                <p><strong>Category:</strong> {{ exam_data.exam.category }}</p>
+
+                <h3>Job Recommendations:</h3>
+                {% if exam_data.job_recommendations %}
+                    <ul>
+                        {% for job in exam_data.job_recommendations %}
+                            <li class="job-card">
+                                <h4>{{ job.jobtitle }}</h4>
+                                <p>Company: {{ job.company }}</p>
+                                <p>Location: {{ job.location }}</p>
+                                <p>Salary: ₹{{ job.salary }}</p>
+                                {% if job.id in applied_jobs %}
+                                    <button class="apply-btn applied-btn"><i class="fas fa-check-circle"></i> Applied</button>
+                                {% else %}
+                                    <a href="{% url 'apply_for_job' job.id %}" class="apply-btn apply-now-btn">
+                                        <i class="fas fa-paper-plane"></i> Apply for Job
+                                    </a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No job recommendations available.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not taken any exams yet.</p>
+    {% endif %}
+
+    <!-- Display User Skill Progress -->
+    <h2>Your Skill Progress</h2>
+    {% if skill_progress %}
+        {% for skill in skill_progress %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <h2>{{ skill.skill_name }}</h2>
+                    <span>Progress: {{ skill.progress_percentage }}%</span>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not made any progress in your skills yet.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-btn">Back to Home</a>
+</body>
+</html>

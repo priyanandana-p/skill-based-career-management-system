@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f6edb4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .edit-container {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 400px;
+            text-align: center;
+            border: 2px solid #3f72af;
+        }
+        .edit-container h2 {
+            color: #112d4e;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .edit-container form {
+            display: flex;
+            flex-direction: column;
+        }
+        .edit-container label {
+            font-size: 14px;
+            color: #333;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+        .edit-container input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .edit-container button {
+            background-color: #3f72af;
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .edit-container button:hover {
+            background-color: #2c5282;
+        }
+        .edit-container a {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #3f72af;
+            text-decoration: none;
+        }
+        .edit-container a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h2>Edit Profile</h2>
+        <form method="POST" >
+            {% csrf_token %}
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{ user.name }}" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" value="{{ user.phnumber }}" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" value="{{ user.password }}" required>
+
+           
+
+            <button type="submit">Save Changes</button>
+        </form>
+        <a href="{% url 'profile' %}">Cancel</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} Exams</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        function disableExpiredExams() {
+            let today = new Date().toISOString().split("T")[0]; // Get today's date in YYYY-MM-DD format
+            document.querySelectorAll(".exam-row").forEach(row => {
+                let endDate = row.getAttribute("data-enddate");
+                if (endDate < today) {
+                    row.classList.add("bg-gray-300", "text-gray-500"); // Gray out expired exams
+                    let btn = row.querySelector(".exam-btn");
+                    btn.classList.add("opacity-50", "cursor-not-allowed");
+                    btn.innerText = "Expired";
+                    btn.removeAttribute("href"); // Disable the link
+                }
+            });
+        }
+        document.addEventListener("DOMContentLoaded", disableExpiredExams);
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <div class="container mx-auto py-8">
+        <h2 class="text-2xl font-semibold text-center mb-6">{{ category }} Exams</h2>
+
+        {% if exams %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 shadow-lg rounded-lg">
+                <thead>
+                    <tr class="bg-blue-600 text-white">
+                        <th class="py-3 px-4">Exam Name</th>
+                        <th class="py-3 px-4">Skill Name</th>
+                        <th class="py-3 px-4">Description</th>
+                        <th class="py-3 px-4">Start Date</th>
+                        <th class="py-3 px-4">End Date</th>
+                        <th class="py-3 px-4">Total Marks</th>
+                        <th class="py-3 px-4">Duration</th>
+                        <th class="py-3 px-4">Attend Exam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                    <tr class="exam-row text-center border-b border-gray-300" data-enddate="{{ exam.Enddate }}">
+                        <td class="py-2 px-4">{{ exam.examname }}</td>
+                        <td class="py-2 px-4">{{ exam.skillname }}</td>
+                        <td class="py-2 px-4">{{ exam.description }}</td>
+                        <td class="py-2 px-4">{{ exam.startdate }}</td>
+                        <td class="py-2 px-4">{{ exam.Enddate }}</td>
+                        <td class="py-2 px-4">{{ exam.totalmarks }}</td>
+                        <td class="py-2 px-4">{{ exam.duration }} min</td>
+                        <td class="py-2 px-4">
+                            <a href="{% url 'take_exam' exam.id %}" 
+                               class="exam-btn bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded-full transition duration-300">
+                               <i class="fas fa-pencil-alt"></i> Take Exam
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-600 mt-4">No exams available for this category.</p>
+        {% endif %}
+
+        <div class="text-center mt-6">
+            <a href="{% url 'category_list' %}" class="text-blue-600 hover:underline">
+                <i class="fas fa-arrow-left"></i> Back to Categories
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

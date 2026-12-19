@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, select, textarea, button {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Details Form</h1>
+        <form method="POST">
+            {% csrf_token %} 
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="address">Current Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob">
+
+            <label for="qualification">Highest Qualification</label>
+            <select id="qualification" name="qualification" required>
+                <option value="">Select</option>
+                <option value="high_school">High School</option>
+                <option value="diploma">Diploma</option>
+                <option value="bachelors">Bachelor's</option>
+                <option value="masters">Master's</option>
+                <option value="phd">PhD</option>
+            </select>
+
+            <label for="field">Field of Study</label>
+            <input type="text" id="field" name="field" placeholder="Enter your field of study" required>
+
+            <label for="university">University/Institute Name</label>
+            <input type="text" id="university" name="university" placeholder="Enter your university/institute name">
+
+            <label for="graduation">Year of Graduation</label>
+            <input type="number" id="graduation" name="graduation" placeholder="Enter your graduation year">
+
+            <label for="skills">Skills</label>
+            <textarea id="skills" name="skills" rows="3" placeholder="List your skills"></textarea>
+
+            <label for="proficiency">Proficiency Level</label>
+            <select id="proficiency" name="proficiency">
+                <option value="">Select</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+
+            <label for="job_role">Preferred Job Role(s)</label>
+            <input type="text" id="job_role" name="job_role" placeholder="E.g., Software Developer, Data Analyst">
+
+            <label for="job_location">Desired Job Location(s)</label>
+            <input type="text" id="job_location" name="job_location" placeholder="E.g., New York, Remote">
+
+            <label for="employment_type">Employment Type</label>
+            <select id="employment_type" name="employment_type">
+                <option value="">Select</option>
+                <option value="full_time">Full-time</option>
+                <option value="part_time">Part-time</option>
+                <option value="internship">Internship</option>
+            </select>
+
+            <label for="expected_salary">Expected Salary (Optional)</label>
+            <input type="number" id="expected_salary" name="expected_salary" placeholder="Enter expected salary">
+
+            <label for="availability">Availability to Join</label>
+            <select id="availability" name="availability">
+                <option value="">Select</option>
+                <option value="immediate">Immediate</option>
+                <option value="1_month">1 Month</option>
+                <option value="3_months">3 Months</option>
+                <option value="other">Other</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

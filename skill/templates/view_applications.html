@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Applications - {{ job.jobtitle }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .job-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 80%;
+            margin: auto;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .add-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .card-body {
+            margin-bottom: 10px;
+        }
+        .status {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .status-dropdown {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+        .update-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .update-btn:hover {
+            background-color: #45a049;
+        }
+        .back-btn {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="job-container">
+        <div class="job-header">
+            <h1>Applications for {{ job.jobtitle }}</h1>
+            <a href="/job_listadmin/" class="back-btn">Back to Job Listings</a>
+        </div>
+
+        {% for applied_job in applied_jobs %}
+        <div class="card">
+            <div class="card-header">
+                Application by {{ applied_job.user.name }}
+            </div>
+            <div class="card-body">
+                <p><strong>Applied At:</strong> {{ applied_job.applied_at|date:"F j, Y" }}</p>
+                <p><strong>Qualification:</strong> {{ applied_job.user.highestqualification }}</p>
+                <p><strong>Field of Study:</strong> {{ applied_job.user.fieldofstudy }}</p>
+                <p class="status"><strong>Status:</strong> {{ applied_job.status }}</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="application_id" value="{{ applied_job.id }}">
+                    <label for="status">Update Status:</label>
+                    <select name="status" class="status-dropdown">
+                        <option value="Pending" {% if applied_job.status == "Pending" %}selected{% endif %}>Pending</option>
+                        <option value="Accepted" {% if applied_job.status == "Accepted" %}selected{% endif %}>Accepted</option>
+                        <option value="Rejected" {% if applied_job.status == "Rejected" %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <button type="submit" class="update-btn">Update Status</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p>No applications yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

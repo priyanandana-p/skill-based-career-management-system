@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applied Jobs</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .job-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .job-card h4 {
+            margin-bottom: 10px;
+        }
+        .job-card p {
+            margin: 5px 0;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .status.Pending {
+            background-color: #f0ad4e;
+            color: white;
+        }
+        .status.Accepted {
+            background-color: #5bc0de;
+            color: white;
+        }
+        .status.Rejected {
+            background-color: #d9534f;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="my-4">My Applied Jobs</h1>
+        
+        {% if jobs %}
+            <div class="row">
+                {% for applied_job in jobs %}
+                    <div class="col-md-4">
+                        <div class="job-card">
+                            <h4>{{ applied_job.job.jobtitle }}</h4>
+                            <p><strong>Company:</strong> {{ applied_job.job.company }}</p>
+                            <p><strong>Location:</strong> {{ applied_job.job.location }}</p>
+                            <p><strong>Job Details:</strong> {{ applied_job.job.jobdescription }}</p>
+                            <p><strong>Salary:</strong> ₹{{ applied_job.job.salary }}</p>
+                            <p><strong>Start Date:</strong> {{ applied_job.job.startdate }}</p>
+                            <p><strong>End Date:</strong> {{ applied_job.job.Enddate }}</p>
+                            <p><strong>Applied At:</strong> {{ applied_job.applied_at|date:"F j, Y" }}</p>
+                            <p class="status {{ applied_job.status }}">{{ applied_job.status }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You have not applied for any jobs yet.</p>
+        {% endif %}
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

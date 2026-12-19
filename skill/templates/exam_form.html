@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Exam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f3ebeb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            form {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            input {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let startDate = document.getElementById("startdate").value;
+            let endDate = document.getElementById("enddate").value;
+            let today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+            
+            if (startDate < today) {
+                alert("Start Date cannot be in the past.");
+                return false;
+            }
+
+            if (endDate < startDate) {
+                alert("End Date cannot be earlier than Start Date.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <form action="{% url 'save_exam' %}" method="POST" onsubmit="return validateForm()">
+        {% csrf_token %}
+        <h2>Add Exam Details</h2>
+
+        <label for="examname">Exam Name:</label>
+        <input type="text" name="examname" required>
+
+        <label for="skillname">Skill Name:</label>
+        <input type="text" name="skillname" required>
+
+        <label for="description">Description:</label>
+        <input type="text" name="description" required>
+
+        <label for="startdate">Start Date:</label>
+        <input type="date" id="startdate" name="startdate" required>
+
+        <label for="enddate">End Date:</label>
+        <input type="date" id="enddate" name="Enddate" required>
+
+        <label for="totalmarks">Total Marks:</label>
+        <input type="number" name="totalmarks" required>
+
+        <label for="duration">Duration (minutes):</label>
+        <input type="number" name="duration" required>
+
+        <label for="category">Category:</label>
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Technical skills">Technical Skills</option>
+            <option value="Analytical skills">Analytical Skills</option>
+            <option value="Business skills">Business Skills</option>
+            <option value="Creative skills">Creative Skills</option>
+            <option value="Medical skills">Medical Skills</option>
+            <option value="Leadership Skills">Leadership Skills</option>
+            <option value="Communication Skills">Communication Skills</option>
+            <option value="Marketing Skills">Marketing Skills</option>
+            <option value="Training Skills">Training Skills</option>
+        </select>
+
+        <button type="submit">Save Exam</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Edit Profile</h2>
+        <div class="card p-4">
+            <form id="editProfileForm" method="POST" action="/edit_profile/">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ user.name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email (cannot be changed)</label>
+                    <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="number" class="form-control" name="phnumber" value="{{ user.phnumber }}" required>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label">Current Address</label>
+                    <input type="text" class="form-control" name="currentaddress" value="{{ prf.currentaddress }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="text" class="form-control" name="dateofbirth" value="{{ prf.dateofbirth }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Highest Qualification</label>
+                    <input type="text" class="form-control" name="highestqualification" value="{{ prf.highestqualification }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Field of Study</label>
+                    <input type="text" class="form-control" name="fieldofstudy" value="{{ prf.fieldofstudy }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Institute Name</label>
+                    <input type="text" class="form-control" name="institutename" value="{{ prf.institutename }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Year of Graduation</label>
+                    <input type="text" class="form-control" name="yearofgraduation" value="{{ prf.yearofgraduation }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" class="form-control" name="jobtitle" value="{{ prf.jobtitle }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" class="form-control" name="companyname" value="{{ prf.companyname }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="text" class="form-control" name="startdate" value="{{ prf.startdate }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="text" class="form-control" name="enddate" value="{{ prf.enddate }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">List of Skills</label>
+                    <input type="text" class="form-control" name="listskills" value="{{ prf.listskills }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Proficiency Level</label>
+                    <input type="text" class="form-control" name="proficiencylevel" value="{{ prf.proficiencylevel }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Preferred Job</label>
+                    <input type="text" class="form-control" name="preferredjob" value="{{ prf.preferredjob }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Desired Job Location</label>
+                    <input type="text" class="form-control" name="desiredjoblocation" value="{{ prf.desiredjoblocation }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Employment Type</label>
+                    <input type="text" class="form-control" name="employmenttype" value="{{ prf.employmenttype }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Expected Salary</label>
+                    <input type="text" class="form-control" name="expectedsalary" value="{{ prf.expectedsalary }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Availability to Join</label>
+                    <input type="text" class="form-control" name="availabilitytojoin" value="{{ prf.availabilitytojoin }}">
+                </div>
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a href="/profile/" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

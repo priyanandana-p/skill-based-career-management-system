@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Questions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KyZXEJ01m0lTtQ2wZOHxg6FYReh5kJxF0gDJKmj86Fl4ghnZQtbFAj08i+k4BX8D" crossorigin="anonymous">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="container mt-5">
+
+        <div class="text-center mb-5">
+            <h1 class="text-3xl font-bold text-indigo-700"><i class="fas fa-plus-circle mr-2"></i>Add Questions</h1>
+            <p class="text-lg text-gray-600">Fill in the details of each question below. You can add multiple questions.</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-6">
+
+                <!-- First Question Block -->
+                <div class="question-block bg-white p-4 rounded-lg shadow-md border border-gray-300">
+                    <div class="mb-4">
+                        <label for="question_text_0" class="block text-lg font-semibold text-gray-700">Question:</label>
+                        <input type="text" id="question_text_0" name="question_text" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                            required>
+                    </div>
+
+                    <!-- Choices -->
+                    <div class="space-y-4">
+                        <div class="choice-group">
+                            <label for="choice_text_0_0" class="block text-gray-700">Choice 1:</label>
+                            <input type="text" id="choice_text_0_0" name="choice_text_0[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_0_0" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_0_0" name="is_correct_0[]" value="0" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_0_1" class="block text-gray-700">Choice 2:</label>
+                            <input type="text" id="choice_text_0_1" name="choice_text_0[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_0_1" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_0_1" name="is_correct_0[]" value="1" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_0_2" class="block text-gray-700">Choice 3:</label>
+                            <input type="text" id="choice_text_0_2" name="choice_text_0[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_0_2" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_0_2" name="is_correct_0[]" value="2" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_0_3" class="block text-gray-700">Choice 4:</label>
+                            <input type="text" id="choice_text_0_3" name="choice_text_0[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_0_3" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_0_3" name="is_correct_0[]" value="3" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Another Question Button -->
+            <div class="text-center">
+                <button type="button" class="btn btn-primary w-full py-2 mt-4" onclick="addQuestion()">
+                    <i class="fas fa-plus-circle"></i> Add Another Question
+                </button>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-6">
+                <button type="submit" class="btn btn-success w-full py-2">
+                    <i class="fas fa-check-circle"></i> Submit
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <!-- Custom Script to Add More Questions -->
+    <script>
+        function addQuestion() {
+            const questionContainer = document.getElementById('questions-container');
+            const questionIndex = questionContainer.children.length;
+            const questionHtml = `
+                <div class="question-block bg-white p-4 rounded-lg shadow-md border border-gray-300">
+                    <div class="mb-4">
+                        <label for="question_text_${questionIndex}" class="block text-lg font-semibold text-gray-700">Question:</label>
+                        <input type="text" id="question_text_${questionIndex}" name="question_text" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                            required>
+                    </div>
+
+                    <!-- Choices -->
+                    <div class="space-y-4">
+                        <div class="choice-group">
+                            <label for="choice_text_${questionIndex}_0" class="block text-gray-700">Choice 1:</label>
+                            <input type="text" id="choice_text_${questionIndex}_0" name="choice_text_${questionIndex}[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_${questionIndex}_0" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_${questionIndex}_0" name="is_correct_${questionIndex}[]" value="0" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_${questionIndex}_1" class="block text-gray-700">Choice 2:</label>
+                            <input type="text" id="choice_text_${questionIndex}_1" name="choice_text_${questionIndex}[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_${questionIndex}_1" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_${questionIndex}_1" name="is_correct_${questionIndex}[]" value="1" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_${questionIndex}_2" class="block text-gray-700">Choice 3:</label>
+                            <input type="text" id="choice_text_${questionIndex}_2" name="choice_text_${questionIndex}[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_${questionIndex}_2" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_${questionIndex}_2" name="is_correct_${questionIndex}[]" value="2" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                        <div class="choice-group">
+                            <label for="choice_text_${questionIndex}_3" class="block text-gray-700">Choice 4:</label>
+                            <input type="text" id="choice_text_${questionIndex}_3" name="choice_text_${questionIndex}[]" class="form-control border border-gray-300 rounded-md p-2 w-full"
+                                required>
+                            <label for="is_correct_${questionIndex}_3" class="inline-flex items-center mt-2">
+                                <input type="checkbox" id="is_correct_${questionIndex}_3" name="is_correct_${questionIndex}[]" value="3" class="form-checkbox text-indigo-600">
+                                <span class="ml-2 text-gray-700">Correct</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `;
+            questionContainer.insertAdjacentHTML('beforeend', questionHtml);
+        }
+    </script>
+
+</body>
+
+</html>

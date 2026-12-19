@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribed Users</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS (for utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+    <div class="container my-5">
+        <h2 class="text-center text-3xl font-bold text-blue-600 mb-5">
+            <i class="fas fa-users"></i> Subscribed Users
+        </h2>
+
+        {% if users %}
+            <div class="list-group">
+                {% for subscription in users %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center mb-3 p-4 border rounded-lg shadow-lg bg-white">
+                        <div>
+                            <h5 class="mb-2 text-lg font-semibold text-gray-800">
+                                <i class="fas fa-user-circle"></i> {{ subscription.user.name }}
+                            </h5>
+                            <p class="text-gray-600">
+                                Email: {{ subscription.user.email }}<br>
+                                Subscription Status: 
+                                <span class="badge 
+                                    {% if subscription.status == 'Active' %}bg-success{% else %}bg-warning{% endif %}">
+                                    {{ subscription.status }}
+                                </span>
+                            </p>
+                            <small class="text-gray-500">
+                                <i class="fas fa-calendar-day"></i> Subscribed on: {{ subscription.created_at }}
+                            </small>
+                        </div>
+                        <div>
+                            <form method="POST" action="{% url 'del_tranhistory' subscription.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-danger" type="submit">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-700">No subscribed users available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS (for Bootstrap components like buttons, etc.) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

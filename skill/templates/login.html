@@ -1,0 +1,45 @@
+ {% load static %}
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <!-- Link to the CSS file -->
+    <link href="{% static 'css/login.css' %}" rel="stylesheet" type="text/css" media="all" />
+    <script>
+        function validateForm() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+      
+            // Email Validation (HTML5 built-in)
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+    
+            // Password Validation (8+ characters)
+            if (password.length < 8) {
+                alert("Password must be at least 8 characters long.");
+                return false;
+            }
+    
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="login-form">
+    <div class="form">
+            <form class="login-form" method="POST" onsubmit="return validateForm()">
+                {% csrf_token %}
+                <input class="text email" type="email" id="email" name="email" placeholder="Email" required="">
+					<input class="text" type="password" id="password" name="password" placeholder="Password" required="">
+                <button>login</button>
+                <p class="message">Not registered? <a href="/register/">Create an account</a></p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profiles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 15px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+        }
+        p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="width: 100%; text-align: center; color: #333;">User Qualification Details</h1>
+
+    {% for user in user %}
+    <div class="card">
+        <h2>{{ user.name }}</h2>
+        <p><span class="highlight">Email:</span> {{ user.email }}</p>
+        <p><span class="highlight">Highest Qualification:</span> {{ user.highestqualification }}</p>
+        <p><span class="highlight">Field of Study:</span> {{ user.fieldofstudy }}</p>
+        <p><span class="highlight">Institute Name:</span> {{ user.institutename }}</p>
+        <p><span class="highlight">Year of Graduation:</span> {{ user.yearofgraduation }}</p>
+        <p><span class="highlight">Preferred Job:</span> {{ user.preferredjob }}</p>
+        <p><span class="highlight">Skills:</span> {{ user.listskills }}</p>
+        <p><span class="highlight">Proficiency Level:</span> {{ user.proficiencylevel }}</p>
+    </div>
+    {% endfor %}
+
+</body>
+</html>

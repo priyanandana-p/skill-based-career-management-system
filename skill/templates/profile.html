@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 50%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .profile-info {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        .profile-info p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .profile-info strong {
+            color: #555;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+        .edit-btn {
+            background-color: #3498db;
+        }
+        .edit-btn:hover {
+            background-color: #217dbb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Profile</h2>
+        <b><p>Welcome,{{ user.name }}..Please complete your profile details</p></b>
+        <div class="profile-info">
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phnumber }}</p>
+            <p><strong>Address:</strong> {{ user.currentaddress }}</p>
+            <p><strong>Date of Birth:</strong> {{ user.dateofbirth }}</p>
+            <p><strong>Qualification:</strong> {{ user.highestqualification }}</p>
+            <p><strong>Field of Study:</strong> {{ user.fieldofstudy }}</p>
+            <p><strong>Institute:</strong> {{ user.institutename }}</p>
+            <p><strong>Graduation Year:</strong> {{ user.yearofgraduation }}</p>
+            <p><strong>Job Title:</strong> {{ user.jobtitle }}</p>
+            <p><strong>Company:</strong> {{ user.companyname }}</p>
+            <p><strong>Skills:</strong> {{ user.listskills }}</p>
+            <p><strong>Preferred Job:</strong> {{ user.preferredjob }}</p>
+            <p><strong>Job Location:</strong> {{ user.desiredjoblocation }}</p>
+            <p><strong>Employment Type:</strong> {{ user.employmenttype }}</p>
+            <p><strong>Expected Salary:</strong> {{ user.expectedsalary }}</p>
+            <p><strong>Availability:</strong> {{ user.availabilitytojoin }}</p>
+        </div>
+        
+        <div class="btn-container">
+            <a href="{% url 'edit_user' %}" class="btn edit-btn">Edit Profile</a>
+            <a href="{% url 'view_skill_progress' %}" class="btn edit-btn">Track your progress</a>
+        </div>
+    </div>
+
+</body>
+</html>

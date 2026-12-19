@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Creative Colorlib SignUp Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<!-- Custom Theme files -->
+<link href="{% static 'csss/style.css' %}" rel="stylesheet" type="text/css" media="all" />
+<!-- //Custom Theme files -->
+<!-- web font -->
+<link href="//fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i" rel="stylesheet">
+<!-- //web font -->
+<script>
+	function validateForm() {
+		let email = document.getElementById("email").value;
+		let password = document.getElementById("password").value;
+		let phone = document.getElementById("phnumber").value;
+		let terms = document.getElementById("terms").checked;
+		
+		// Email Validation (HTML5 built-in)
+		let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+		if (!emailPattern.test(email)) {
+			alert("Please enter a valid email address.");
+			return false;
+		}
+
+		// Password Validation (8+ characters)
+		if (password.length < 8) {
+			alert("Password must be at least 8 characters long.");
+			return false;
+		}
+
+		// Phone Number Validation (Only digits & 10 characters)
+		let phonePattern = /^[0-9]{10}$/;
+		if (!phonePattern.test(phone)) {
+			alert("Phone number must be exactly 10 digits.");
+			return false;
+		}
+
+		// Terms & Conditions Validation
+		if (!terms) {
+			alert("You must agree to the Terms & Conditions.");
+			return false;
+		}
+
+		return true;
+	}
+</script>
+</head>
+<body>
+	<!-- main -->
+	<div class="main-w3layouts wrapper">
+		<h1>SignUp Form</h1>
+		<div class="main-agileinfo">
+			<div class="agileits-top">
+				<form action="#" method="post" onsubmit="return validateForm()">
+					{% csrf_token %}
+					<input class="text" type="text" name="name" placeholder="Username" required="">
+					<input class="text email" type="email" id="email" name="email" placeholder="Email" required="">
+					<input class="text" type="password"  id="password"name="password" placeholder="Password" required=""><br>
+					<br>
+					<input class="text" type="text" id="phnumber" name="phnumber" placeholder="Phone number" required=""><br>
+					<div class="wthree-text">
+						<label class="anim">
+							<input type="checkbox" id="terms" class="checkbox" required="">
+							<span>I Agree To The Terms & Conditions</span>
+						</label>
+						<div class="clear"> </div>
+					</div>
+					<input type="submit" value="SIGNUP">
+				</form>
+				<p>Don't have an Account? <a href="/login/"> Login Now!</a></p>
+			</div>
+		</div>
+		<!-- copyright -->
+		<div class="colorlibcopy-agile">
+			<p>© 2018 Career.co Signup Form. All rights reserved | Design by <a href="https://colorlib.com/" target="_blank">Career.co</a></p>
+		</div>
+		<!-- //copyright -->
+		<ul class="colorlib-bubbles">
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+		</ul>
+	</div>
+	<!-- //main -->
+</body>
+</html>
